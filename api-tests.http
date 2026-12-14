@@ -1,0 +1,80 @@
+# IntelliJ IDEA HTTP Client — Kadr REST API + JWT (Projekt 4).
+# Zacznij od uruchomienia npm run seed oraz npm start (z ustawionym JWT_SECRET_B64).
+@host = http://localhost:3000
+
+### 1. GET publiczny, bez JWT -> 200
+GET {{host}}/api/filmy
+Accept: application/json
+
+### 1b. Pojedynczy film -> 200 (lub 404 dla nieistniejącego)
+GET {{host}}/api/filmy/1
+Accept: application/json
+
+### 2. Próba zapisu bez tokenu JWT -> HTTP 401
+POST {{host}}/api/filmy
+Content-Type: application/json
+
+{"rezyserId":1,"tytulPl":"Próba","tytulEn":"Attempt","rokProdukcji":2025,"gatunekId":1}
+
+### 3. Zaloguj się jako administrator. IntelliJ zapamięta token w zmiennej {{jwt}}.
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"login":"admin","haslo":"WPISZ_HASLO_Z_KONFIGURACJI"}
+
+> {%
+  client.test('Poprawne logowanie', function () {
+    client.assert(response.status === 200);
+  });
+  if (response.status === 200) client.global.set('jwt', response.body.accessToken);
+%}
+
+### 4. GET /api/auth/me chroniony JWT -> 200
+GET {{host}}/api/auth/me
+Authorization: Bearer {{jwt}}
+
+### 5. Dodaj film — JWT i rola >= 1 wymagane -> 201 + Location
+POST {{host}}/api/filmy
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{"rezyserId":1,"tytulPl":"Nowy Kadr JWT","tytulEn":"New Frame JWT","rokProdukcji":2025,"gatunekId":1,"opis":"Film dodany z autoryzacją JWT."}
+
+### 6. Zaktualizuj film (dopasuj ID) -> 200
+PUT {{host}}/api/filmy/1
+Authorization: Bearer {{jwt}}
+Content-Type: application/json
+
+{"rezyserId":1,"tytulPl":"Ostatni Kadr (Edycja JWT)","tytulEn":"The Last Frame (JWT Edit)","rokProdukcji":2024,"gatunekId":1,"opis":"Zaktualizowany opis filmu."}
+
+### 7. Uszkodzony token -> HTTP 401
+GET {{host}}/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.nieprawidlowy.podpis
+
+### 8. Logowanie zwykłego użytkownika (rola 0 — test 403 przy POST /api/filmy)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"login":"marta","haslo":"user1234"}
+
+> {%
+  if (response.status === 200) client.global.set('userJwt', response.body.accessToken);
+%}
+
+### 9. Próba zapisu filmu z rolą 0 -> HTTP 403
+POST {{host}}/api/filmy
+Authorization: Bearer {{userJwt}}
+Content-Type: application/json
+
+{"rezyserId":1,"tytulPl":"Brak uprawnień","tytulEn":"Forbidden","rokProdukcji":2025,"gatunekId":1}
+
+### 10. Dodanie opinii jako zalogowany użytkownik (rola 0) -> 201
+POST {{host}}/api/opinie
+Authorization: Bearer {{userJwt}}
+Content-Type: application/json
+
+{"filmId":4,"ocena":9,"tresc":"Bardzo dobra historia i zdjęcia."}
+
+### 11. Ranking Top 10 (publiczny) -> 200
+GET {{host}}/api/ranking?limit=10
+Accept: application/json

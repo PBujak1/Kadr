@@ -1,0 +1,383 @@
+﻿<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Kadr – prezentacja projektu</title>
+<style>
+@page { size: 1280px 720px; margin: 0 }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#111;color:#eee}
+.s{width:1280px;height:720px;padding:44px 64px;position:relative;overflow:hidden;page-break-after:always;background:#111;display:flex;flex-direction:column}
+.s:last-child{page-break-after:auto}
+.tag{color:#ec6b4c;font-size:14px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.time{position:absolute;top:40px;right:64px;border:1px solid #ec6b4c;color:#ec6b4c;border-radius:20px;padding:4px 14px;font-size:15px;font-weight:600}
+h1{font-size:66px;line-height:1.05}
+h2{font-size:38px;margin:6px 0 20px}
+h3{font-size:20px;margin-bottom:8px;color:#fff}
+p,li{font-size:19px;line-height:1.45;color:#cfcfd4}
+ul{padding-left:22px} li{margin:6px 0}
+b,strong{color:#fff}
+.accent{color:#ec6b4c}
+.foot{position:absolute;bottom:18px;left:64px;right:64px;display:flex;justify-content:space-between;font-size:12px;color:#666}
+.row{display:flex;gap:24px}.col{flex:1}
+.card{background:#18181c;border:1px solid #2a2a30;border-radius:12px;padding:16px 20px}
+.shot{border:1px solid #2a2a30;border-radius:10px;overflow:hidden;background:#000}
+.shot img{width:100%;display:block;object-fit:cover;object-position:top}
+.cap{font-size:14px;color:#9a9aa2;margin-top:6px}
+code,pre{font-family:Consolas,"Courier New",monospace}
+pre{background:#0a0a0c;border:1px solid #2a2a30;border-radius:8px;padding:12px 14px;font-size:13.2px;line-height:1.4;color:#d8d8dc;white-space:pre-wrap;word-break:break-all}
+pre .k{color:#7fd1b9}pre .n{color:#f0b46a}pre .g{color:#6fcf7f}pre .r{color:#ff7b72}pre .m{color:#ec6b4c;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:5px 10px;border-bottom:1px solid #2a2a30;text-align:left;vertical-align:top;color:#cfcfd4}
+th{color:#ec6b4c;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+td:first-child{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:12px;font-size:13px;font-weight:600}
+.p0{background:#23304a;color:#8fb4ff}.p1{background:#2c2c2c;color:#ccc}.p2{background:#1f3a2a;color:#6fcf7f}.p3{background:#3d2a2a;color:#ff9a8a}
+.ent{flex-shrink:0;background:#18181c;border:1px solid #3a3a42;border-radius:10px;font-size:14px;min-width:200px}
+.ent .h{background:#ec6b4c;color:#111;font-weight:700;padding:6px 12px;border-radius:9px 9px 0 0;font-size:15px}
+.ent div.f{padding:2px 12px;color:#cfcfd4;font-family:Consolas,monospace;font-size:13px}
+.ent .f i{color:#ec6b4c;font-style:normal}
+</style></head><body>
+
+<!-- 1 TYTUŁ -->
+<section class="s" style="justify-content:center">
+  <div class="tag">Technologie internetowe · Projekt</div>
+  <h1 style="margin:14px 0 8px"><span class="accent">Kadr</span> – serwis filmowy</h1>
+  <p style="font-size:26px;color:#aaa;margin-bottom:40px">Katalog filmów, opinie widzów i ranking · REST API z uwierzytelnianiem JWT</p>
+  <p style="font-size:20px">Bober Weronika · Bujak Piotr</p>
+  <div class="card" style="margin-top:50px;width:720px">
+    <h3>Plan prezentacji (10 min)</h3>
+    <table style="font-size:17px">
+      <tr><td>1.</td><td>Wprowadzenie</td><td>1 min</td></tr>
+      <tr><td>2.</td><td>Model danych</td><td>1 min</td></tr>
+      <tr><td>3.</td><td>Demonstracja aplikacji (gość · użytkownik · administrator)</td><td>5 min</td></tr>
+      <tr><td>4.</td><td>REST API – endpointy, wyszukiwanie i filtrowanie, JSON</td><td>2 min</td></tr>
+      <tr><td>5.</td><td>Podsumowanie</td><td>1 min</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 2 WPROWADZENIE -->
+<section class="s">
+  <div class="tag">1 · Wprowadzenie</div><div class="time">1 min</div>
+  <h2>Temat, cel i technologie</h2>
+  <div class="row" style="flex:1">
+    <div class="col">
+      <div class="card" style="margin-bottom:16px">
+        <h3>Temat i cel projektu</h3>
+        <ul>
+          <li><b>Kadr</b> – serwis filmowy: przeglądanie katalogu, wyszukiwanie i filtrowanie filmów.</li>
+          <li>Widzowie wystawiają <b>oceny (1–10) i recenzje</b>, zapisują <b>ulubione</b>, a system liczy <b>ranking</b>.</li>
+          <li>Redaktorzy i administratorzy zarządzają katalogiem oraz użytkownikami.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Role w systemie</h3>
+        <ul>
+          <li><span class="pill p1">gość</span> – przegląd, wyszukiwanie, ranking, rejestracja</li>
+          <li><span class="pill p0">użytkownik (0)</span> – opinie, ulubione</li>
+          <li><span class="pill p3">redaktor (1)</span> – dodawanie i edycja filmów</li>
+          <li><span class="pill p2">administrator (2)</span> – usuwanie opinii, blokowanie kont</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="height:100%">
+        <h3>Stos technologiczny</h3>
+        <table style="font-size:17px">
+          <tr><th>Warstwa</th><th>Technologia</th></tr>
+          <tr><td><b>Frontend</b></td><td>React 19 + Vite (SPA budowana do <code>public/</code>), własny CSS</td></tr>
+          <tr><td><b>Backend</b></td><td>Node.js ≥ 24, Express 5 – REST API (JSON), walidacja wejścia</td></tr>
+          <tr><td><b>Baza danych</b></td><td>SQLite (wbudowany <code>node:sqlite</code>), klucze obce, ograniczenia CHECK, indeksy</td></tr>
+          <tr><td><b>Bezpieczeństwo</b></td><td>JWT (HS256, 15 min, iss/aud), hasła haszowane, kontrola ról po stronie serwera</td></tr>
+          <tr><td><b>Testy</b></td><td><code>node --test</code>, plik <code>api-tests.http</code> (IntelliJ HTTP Client)</td></tr>
+        </table>
+        <p style="margin-top:14px;font-size:16px;color:#9a9aa2">Express serwuje zarówno API (<code>/api/*</code>), jak i zbudowany frontend – jeden proces, jeden port (3000).</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>2</span></div>
+</section>
+
+<!-- 3 MODEL DANYCH -->
+<section class="s">
+  <div class="tag">2 · Model danych</div><div class="time">1 min</div>
+  <h2>Struktura bazy SQLite – 6 tabel</h2>
+  <div style="display:flex;gap:26px;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="ent"><div class="h">rezyserzy</div><div class="f"><i>PK</i> id</div><div class="f">imie, nazwisko (UNIQUE)</div></div>
+      <div class="ent"><div class="h">gatunki</div><div class="f"><i>PK</i> id</div><div class="f">nazwa (UNIQUE)</div></div>
+    </div>
+    <div style="align-self:center;font-size:18px;color:#ec6b4c;white-space:nowrap">1:N ➜</div>
+    <div class="ent" style="min-width:215px"><div class="h">filmy</div>
+      <div class="f"><i>PK</i> id</div><div class="f"><i>FK</i> rezyser_id → rezyserzy</div><div class="f"><i>FK</i> gatunek_id → gatunki</div>
+      <div class="f">tytul_pl, tytul_en</div><div class="f">rok_produkcji (≥ 1888)</div><div class="f" style="padding-bottom:8px">opis</div></div>
+    <div style="align-self:center;font-size:18px;color:#ec6b4c;white-space:nowrap">1:N ➜</div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="ent" style="min-width:215px"><div class="h">opinie</div>
+        <div class="f"><i>PK</i> id</div><div class="f"><i>FK</i> film_id → filmy</div><div class="f"><i>FK</i> uzytkownik_id → uzytkownicy</div>
+        <div class="f">ocena (CHECK 1–10), tresc</div><div class="f" style="padding-bottom:8px">data_dodania</div></div>
+      <div class="ent" style="min-width:215px"><div class="h">ulubione</div>
+        <div class="f"><i>PK</i> (uzytkownik_id, film_id)</div><div class="f"><i>FK</i> → uzytkownicy, filmy</div><div class="f" style="padding-bottom:8px">data_dodania</div></div>
+    </div>
+    <div style="align-self:center;font-size:18px;color:#ec6b4c;white-space:nowrap">⬅ N:1</div>
+    <div class="ent" style="min-width:200px"><div class="h">uzytkownicy</div>
+      <div class="f"><i>PK</i> id</div><div class="f">login (UNIQUE, NOCASE)</div><div class="f">haslo (hash)</div>
+      <div class="f">uprawnienia (0 / 1 / 2)</div><div class="f" style="padding-bottom:8px">zablokowany (0 / 1)</div></div>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <div class="card col"><h3>Najważniejsze relacje</h3>
+      <ul style="font-size:16px"><li><b>film → reżyser, gatunek</b> (N:1, <code>ON DELETE RESTRICT</code>)</li>
+      <li><b>film ↔ użytkownik</b> przez <code>opinie</code> (N:M z oceną i treścią)</li>
+      <li><b>ulubione</b> – tabela łącząca z kluczem złożonym; usuwanie kaskadowe</li></ul></div>
+    <div class="card col"><h3>Gromadzone dane i integralność</h3>
+      <ul style="font-size:16px"><li>Średnia ocena i liczba ocen liczone w zapytaniach (<code>AVG</code>, <code>COUNT</code>) – brak redundancji</li>
+      <li>Indeksy na kluczach obcych, <code>PRAGMA foreign_keys = ON</code></li>
+      <li>Dane przykładowe: 5 filmów, 5 reżyserów, 5 gatunków, opinie, konta testowe</li></ul></div>
+  </div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>3</span></div>
+</section>
+
+<!-- 4 DEMO – ROLE -->
+<section class="s">
+  <div class="tag">3 · Demonstracja aplikacji</div><div class="time">5 min</div>
+  <h2>Scenariusz demonstracji i uprawnienia ról</h2>
+  <div class="card">
+  <table style="font-size:15px;line-height:1.2">
+    <tr><th>Funkcja</th><th>Gość</th><th>Użytkownik (0)</th><th>Redaktor (1)</th><th>Administrator (2)</th></tr>
+    <tr><td>Katalog, szczegóły filmu, wyszukiwanie, filtr gatunku, sortowanie</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Ranking i lista opinii</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Rejestracja i logowanie (JWT)</td><td>✔</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Dodawanie opinii i ocen</td><td>✘</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Ulubione filmy (dodaj / usuń / lista)</td><td>✘</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Dodawanie i edycja filmów</td><td>✘ (401)</td><td>✘ (403)</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Usuwanie opinii</td><td>✘</td><td>✘</td><td>✘</td><td>✔</td></tr>
+    <tr><td>Blokowanie / odblokowywanie użytkowników</td><td>✘</td><td>✘</td><td>✘</td><td>✔</td></tr>
+  </table></div>
+  <div class="row" style="margin-top:22px">
+    <div class="card col"><h3>Kolejność pokazu</h3>
+      <ol style="padding-left:22px"><li>Gość – strona startowa, katalog, szczegóły, ranking <span style="color:#888">(~2 min)</span></li>
+      <li>Użytkownik <b>marta</b> – logowanie, opinia, ulubione <span style="color:#888">(~1,5 min)</span></li>
+      <li>Administrator – dodanie filmu, moderacja <span style="color:#888">(~1,5 min)</span></li></ol></div>
+    <div class="card col"><h3>Uwaga o bezpieczeństwie</h3>
+      <p style="font-size:17px">Rola jest sprawdzana <b>po stronie serwera</b> przy każdym żądaniu (aktualna wartość z bazy) – ukrycie przycisku w interfejsie nie jest jedyną ochroną. Token JWT trzymany jest tylko w pamięci karty.</p></div>
+  </div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>4</span></div>
+</section>
+
+<!-- 5 GOŚĆ 1 -->
+<section class="s">
+  <div class="tag">3 · Demo – użytkownik niezalogowany (gość)</div><div class="time">5 min</div>
+  <h2 style="margin-bottom:12px">Strona startowa i katalog filmów</h2>
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col" style="flex:1.1"><div class="shot" style="height:440px"><img src="scratch/01_home.png"></div>
+      <div class="cap">Start: wyszukiwarka, popularne filmy, ostatnie opinie, ranking widzów</div></div>
+    <div class="col" style="flex:1.2"><div class="shot"><img src="scratch/02_filmy.png" style="height:330px"></div>
+      <div class="cap">Katalog: wyszukiwanie po tytule / reżyserze / gatunku, filtr gatunku, sortowanie</div>
+      <ul style="margin-top:10px"><li>Wyszukiwarka działa na tytule PL/EN, reżyserze i gatunku</li>
+      <li>Karty z gatunkiem, rokiem i średnią oceną</li>
+      <li>Pokazać: wpisać „kadr”, wybrać gatunek, sortowanie „ocena”</li></ul></div>
+  </div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>5</span></div>
+</section>
+
+<!-- 6 GOŚĆ 2 -->
+<section class="s">
+  <div class="tag">3 · Demo – użytkownik niezalogowany (gość)</div><div class="time">5 min</div>
+  <h2 style="margin-bottom:12px">Szczegóły filmu, ranking, ograniczenia dostępu</h2>
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col"><div class="shot"><img src="scratch/03_detal.png" style="height:300px"></div><div class="cap">Szczegóły filmu z recenzjami</div></div>
+    <div class="col"><div class="shot"><img src="scratch/04_ranking.png" style="height:300px"></div><div class="cap">Ranking filmów z filtrem gatunku</div></div>
+    <div class="col"><div class="shot"><img src="scratch/06_panel_gosc.png" style="height:300px"></div><div class="cap">Panel „Dodaj / Edytuj” – formularz bez uprawnień</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><ul style="columns:2;font-size:17px">
+    <li>Gość widzi katalog, szczegóły, opinie i ranking.</li>
+    <li>Zapis (film, opinia, ulubione) bez logowania → serwer odpowiada <b>HTTP 401</b>.</li>
+    <li>Formularz <b>rejestracji</b> tworzy konto z rolą 0.</li>
+    <li>Logowanie zwraca token JWT (ważny 15 min).</li></ul></div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>6</span></div>
+</section>
+
+<!-- 7 UŻYTKOWNIK -->
+<section class="s">
+  <div class="tag">3 · Demo – użytkownik zalogowany (rola 0)</div><div class="time">5 min</div>
+  <h2 style="margin-bottom:12px">Konto, ulubione i opinie</h2>
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col"><div class="shot"><img src="scratch/08_user_konto.png" style="height:350px"></div><div class="cap">Logowanie jako <b>marta</b> – status JWT, ulubione filmy</div></div>
+    <div class="col"><div class="shot"><img src="scratch/09_user_opinie.png" style="height:350px"></div><div class="cap">Opinie: najnowsze recenzje, formularz dodawania opinii, najlepsi recenzenci</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><ul style="columns:2;font-size:17px">
+    <li>Logowanie → nazwa i rola w nagłówku („marta (rola 0)”).</li>
+    <li>Dodanie opinii: film, ocena 1–10, treść (<code>POST /api/opinie</code>).</li>
+    <li>Serce na karcie filmu → ulubione (<code>/api/ulubione</code>).</li>
+    <li>Próba dodania filmu → <b>403</b> (brak roli redaktora).</li></ul></div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>7</span></div>
+</section>
+
+<!-- 8 ADMIN -->
+<section class="s">
+  <div class="tag">3 · Demo – administrator (rola 2)</div><div class="time">5 min</div>
+  <h2 style="margin-bottom:12px">Zarządzanie katalogiem i moderacja</h2>
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col"><div class="shot"><img src="scratch/12_admin_panel.png" style="height:350px"></div><div class="cap">Panel: dodawanie/edycja filmów (POST/PUT) oraz moderacja użytkowników</div></div>
+    <div class="col"><div class="shot"><img src="scratch/14_admin_detal.png" style="height:350px;object-position:center 75%"></div><div class="cap">Szczegóły filmu: „Edytuj (PUT)” i „Usuń (Admin)” przy opinii</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><ul style="columns:2;font-size:17px">
+    <li>Dodanie nowego filmu (<code>POST /api/filmy</code> → 201 + <code>Location</code>).</li>
+    <li>Edycja filmu (<code>PUT /api/filmy/:id</code>).</li>
+    <li>Usunięcie niestosownej opinii (<code>DELETE /api/opinie/:id</code>).</li>
+    <li>Blokada konta (<code>PUT /api/uzytkownicy/:id/blokada</code>) – zablokowany użytkownik traci dostęp.</li></ul></div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>8</span></div>
+</section>
+
+<!-- 9 REST API – ENDPOINTY -->
+<section class="s">
+  <div class="tag">4 · REST API</div><div class="time">2 min</div>
+  <h2 style="margin-bottom:12px">Dostępne endpointy (<code>/api</code>, format JSON)</h2>
+  <div class="card" style="padding:8px 16px">
+  <table style="font-size:14px;line-height:1.15">
+    <tr><th>Metoda</th><th>Ścieżka</th><th>Dostęp</th><th>Opis</th></tr>
+    <tr><td>POST</td><td><code>/api/auth/register</code>, <code>/api/auth/login</code></td><td>publiczny</td><td>rejestracja, logowanie → token JWT</td></tr>
+    <tr><td>GET</td><td><code>/api/auth/me</code></td><td>JWT</td><td>dane zalogowanego użytkownika</td></tr>
+    <tr><td>GET</td><td><code>/api/filmy?szukaj=&amp;gatunekId=&amp;sort=</code></td><td>publiczny</td><td><b>wyszukiwanie, filtrowanie, sortowanie</b> (id, ocena, rok_asc, rok_desc, tytul)</td></tr>
+    <tr><td>GET</td><td><code>/api/filmy/:id</code></td><td>publiczny</td><td>szczegóły filmu (404 gdy brak)</td></tr>
+    <tr><td>POST · PUT</td><td><code>/api/filmy</code> · <code>/api/filmy/:id</code></td><td>JWT, rola ≥ 1</td><td>dodanie (201) i edycja filmu</td></tr>
+    <tr><td>GET</td><td><code>/api/gatunki</code>, <code>/api/rezyserzy</code></td><td>publiczny</td><td>słowniki</td></tr>
+    <tr><td>GET</td><td><code>/api/ranking?limit=&amp;gatunekId=</code></td><td>publiczny</td><td>ranking filmów wg średniej oceny</td></tr>
+    <tr><td>GET</td><td><code>/api/opinie?filmId=</code>, <code>/api/opinie/recenzenci</code></td><td>publiczny</td><td>opinie (opcjonalnie dla filmu), ranking recenzentów</td></tr>
+    <tr><td>POST</td><td><code>/api/opinie</code></td><td>JWT</td><td>dodanie opinii (ocena 1–10)</td></tr>
+    <tr><td>DELETE</td><td><code>/api/opinie/:id</code></td><td>JWT, admin</td><td>usunięcie opinii</td></tr>
+    <tr><td>GET · POST · DELETE</td><td><code>/api/ulubione</code> · <code>/api/ulubione/:filmId</code></td><td>JWT</td><td>lista / dodanie / usunięcie ulubionego</td></tr>
+    <tr><td>GET · PUT</td><td><code>/api/uzytkownicy</code> · <code>/api/uzytkownicy/:id/blokada</code></td><td>JWT, admin</td><td>lista kont, blokowanie</td></tr>
+  </table></div>
+  <p style="margin-top:10px;font-size:16px">Kody statusów: <b>200/201</b> sukces · <b>400</b> błędne dane · <b>401</b> brak/niepoprawny token · <b>403</b> brak uprawnień · <b>404</b> brak zasobu.</p>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>9</span></div>
+</section>
+
+<!-- 10 REST – WYSZUKIWANIE -->
+<section class="s">
+  <div class="tag">4 · REST API – demonstracja zapytań</div><div class="time">2 min</div>
+  <h2 style="margin-bottom:12px">Wyszukiwanie i filtrowanie danych</h2>
+  <div class="row">
+    <div class="col">
+      <h3>1) Wyszukiwanie: <span class="accent">GET /api/filmy?szukaj=kadr</span></h3>
+<pre><span class="g">200 OK</span>
+[
+  {
+    "id": 1,
+    "tytulPl": "Ostatni Kadr",
+    "tytulEn": "The Last Frame",
+    "rokProdukcji": 2024,
+    "opis": "Kameralny dramat o operatorze filmowym
+             szukającym jednego idealnego ujęcia.",
+    "rezyser": "Marek Kowalski",
+    "gatunek": "Dramat",
+    "sredniaOcena": 9,
+    "liczbaOcen": 1
+  }
+]</pre>
+      <p style="font-size:15px;margin-top:6px"><code>rezyserId</code> i <code>gatunekId</code> pominięte dla czytelności.</p>
+    </div>
+    <div class="col">
+      <h3>2) Filtr + sortowanie: <span class="accent">GET /api/filmy?gatunekId=2&amp;sort=ocena</span></h3>
+<pre><span class="g">200 OK</span>
+[
+  {
+    "id": 2,
+    "tytulPl": "Po Zmroku",
+    "tytulEn": "After Dark",
+    "rokProdukcji": 2023,
+    "gatunek": "Thriller",
+    "rezyser": "Anna Nowak",
+    "sredniaOcena": 8,
+    "liczbaOcen": 1
+  }
+]</pre>
+      <h3 style="margin-top:14px">3) Ranking: <span class="accent">GET /api/ranking?limit=3</span></h3>
+<pre><span class="g">200 OK</span>  → 3 filmy posortowane malejąco po
+sredniaOcena: "Ostatni Kadr" (9), "Po Zmroku" (8),
+"Ciche Miasto" (8)</pre>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><p style="font-size:16px">Parametry można łączyć: <code>?szukaj=thriller&amp;sort=rok_desc</code>. Wyszukiwanie nie rozróżnia wielkości liter i obejmuje tytuł PL/EN, gatunek i reżysera. Zapytania są parametryzowane (ochrona przed SQL injection).</p></div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>10</span></div>
+</section>
+
+<!-- 11 REST – AUTH -->
+<section class="s">
+  <div class="tag">4 · REST API – demonstracja zapytań</div><div class="time">2 min</div>
+  <h2 style="margin-bottom:12px">Uwierzytelnianie i kontrola dostępu</h2>
+  <div class="row">
+    <div class="col">
+      <h3>Logowanie: <span class="accent">POST /api/auth/login</span></h3>
+<pre>{ "login": "marta", "haslo": "user1234" }
+
+<span class="g">200 OK</span>
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6Ik…",
+  "tokenType": "Bearer",
+  "expiresIn": 900,
+  "user": { "id": 1, "login": "marta", "uprawnienia": 0 }
+}</pre>
+      <h3 style="margin-top:12px">Opinie filmu: <span class="accent">GET /api/opinie?filmId=1</span></h3>
+<pre><span class="g">200 OK</span>
+[{ "id": 1, "filmId": 1, "tytulFilmu": "Ostatni Kadr",
+   "autor": "marta", "ocena": 9,
+   "tresc": "Piękny, spokojny film, który zostaje w
+            głowie na długo…",
+   "dataDodania": "2026-12-08 09:06:04" }]</pre>
+    </div>
+    <div class="col">
+      <h3>Zapis bez tokenu: <span class="accent">POST /api/filmy</span></h3>
+<pre><span class="r">401 Unauthorized</span>
+{ "blad": "Brak tokenu Bearer" }</pre>
+      <h3 style="margin-top:12px">Zapis z rolą 0: <span class="accent">POST /api/filmy</span><br><span style="font-size:15px;color:#9a9aa2">Authorization: Bearer &lt;token marty&gt;</span></h3>
+<pre><span class="r">403 Forbidden</span>
+{ "blad": "Wymagany poziom redaktora" }</pre>
+      <h3 style="margin-top:12px">Tożsamość: <span class="accent">GET /api/auth/me</span></h3>
+<pre><span class="g">200 OK</span>
+{ "id": 1, "login": "marta", "uprawnienia": 0 }</pre>
+      <h3 style="margin-top:12px">Panel admina: <span class="accent">GET /api/uzytkownicy</span> (rola 0)</h3>
+<pre><span class="r">403 Forbidden</span>
+{ "blad": "Wymagane uprawnienia administratora" }</pre>
+    </div>
+  </div>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>11</span></div>
+</section>
+
+<!-- 12 PODSUMOWANIE -->
+<section class="s">
+  <div class="tag">5 · Podsumowanie</div><div class="time">1 min</div>
+  <h2>Stopień realizacji, ograniczenia, problemy</h2>
+  <div class="row" style="flex:1">
+    <div class="col">
+      <div class="card" style="margin-bottom:16px"><h3 class="accent">✔ Zrealizowane</h3>
+        <ul style="font-size:16px">
+          <li>Pełny stos: React + Express + SQLite, jeden proces</li>
+          <li>Katalog z wyszukiwaniem, filtrem gatunku i sortowaniem</li>
+          <li>Opinie, oceny, ulubione, rankingi filmów i recenzentów</li>
+          <li>Uwierzytelnianie JWT i trzy poziomy uprawnień (gość / użytkownik / redaktor / admin)</li>
+          <li>Moderacja: usuwanie opinii, blokada kont</li>
+          <li>Walidacja danych, spójne kody HTTP, testy automatyczne i plik zapytań HTTP</li>
+        </ul></div>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:16px"><h3 style="color:#f0b46a">⚠ Ograniczenia</h3>
+        <ul style="font-size:16px">
+          <li>Brak plakatów i zdjęć – karty filmów mają gradienty</li>
+          <li>Brak paginacji list i usuwania filmów z katalogu</li>
+          <li>Token w pamięci karty – odświeżenie strony wylogowuje; brak refresh tokenów</li>
+          <li>SQLite – baza jednoplikowa, bez skalowania poziomego</li>
+          <li>Mała ilość danych przykładowych (5 filmów)</li>
+        </ul></div>
+      <div class="card"><h3 style="color:#8fb4ff">🛠 Napotkane problemy</h3>
+        <ul style="font-size:16px">
+          <li>Bezpieczna obsługa JWT (iss/aud/exp, aktualna rola z bazy przy każdym żądaniu)</li>
+          <li>Wspólna baza dla dwóch osób (<code>KADR_DB</code>, blokady <code>busy_timeout</code>)</li>
+          <li>Połączenie widoków SPA z endpointami i obsługa 401/403 w interfejsie</li>
+        </ul></div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:22px;color:#fff;margin-top:0;margin-bottom:22px">Dziękujemy za uwagę · <span class="accent">Pytania?</span></p>
+  <div class="foot"><span>Kadr · Bober Weronika, Bujak Piotr</span><span>12</span></div>
+</section>
+</body></html>
+
+
