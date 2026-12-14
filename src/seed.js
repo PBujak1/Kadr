@@ -72,8 +72,8 @@ async function seed() {
   const demoUsers = [
     { login: 'marta', password: 'user1234', uprawnienia: 0 },
     { login: 'tomasz', password: 'user1234', uprawnienia: 0 },
-    { login: 'redaktor', password: 'redaktor123', uprawnienia: 1 },
-    { login: 'admin', password: process.env.PROJ_ADMIN_PASSWORD || 'admin123', uprawnienia: 2 }
+    { login: '  ', password: 'redaktor123', uprawnienia: 1 },
+    { login: 'admin', password: 'admin123', uprawnienia: 2 }
   ];
 
   for (const u of demoUsers) {
